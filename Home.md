@@ -68,7 +68,7 @@ Return one of the two sequences that generated a delta. `delta` is a result of c
 
 ####Example
 ```rust
-        let differ = Differ::new();
+let differ = Differ::new();
 	let diff = differ.compare(&first_text, &second_text);
 	for line in &diff {
 		println!("{:?}", line);
@@ -114,7 +114,7 @@ Return a vector of groups with up to n lines of context.
 #### Example 
 
 ```rust
-let mut matcher = SequenceMatcher::new("one two three four", "zero one tree four");
+    let mut matcher = SequenceMatcher::new("one two three four", "zero one tree four");
 	let m = matcher.find_longest_match(0, 18, 0, 18);
 	println!("{:?}", m);
 	let all_matches = matcher.get_matching_blocks();
