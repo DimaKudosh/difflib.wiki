@@ -68,7 +68,7 @@ Return one of the two sequences that generated a delta. `delta` is a result of c
 
 ####Example
 ```rust
-let differ = Differ::new();
+    let differ = Differ::new();
 	let diff = differ.compare(&first_text, &second_text);
 	for line in &diff {
 		println!("{:?}", line);
