@@ -27,6 +27,31 @@ Compare `first_sequence` and `second_sequence` (vector of strings) and return ve
 
 Return a list of the `n` best matches to `word` from `possibilities` vector. `cutoff` is float in the range [0..1]. All possibilities smaller than cutoff will ignored. If cutoff not in [0..1] programm will panic.
 
+#### Example 
+
+```rust
+        // unified_diff
+	let first_text = "one two three four".split(" ").collect::<Vec<&str>>();
+	let second_text = "zero one tree four".split(" ").collect::<Vec<&str>>();
+	let diff = difflib::unified_diff(&first_text, &second_text, "Original", "Current",
+			"2005-01-26 23:30:50", "2010-04-02 10:20:52", 3);
+	for line in &diff {
+		println!("{:?}", line);
+	}
+
+	//context_diff
+	let diff = difflib::context_diff(&first_text, &second_text, "Original", "Current",
+			"2005-01-26 23:30:50", "2010-04-02 10:20:52", 3);
+	for line in &diff {
+		println!("{:?}", line);
+	}
+
+        //get_close_matches
+	let words = vec!["ape", "apple", "peach", "puppy"];
+	let result = difflib::get_close_matches("appel", words, 3, 0.6);
+	println!("{:?}", result);
+```
+
 ## Differ struct
 
 * `fn new() -> Differ`
@@ -40,6 +65,15 @@ Compare two sequences of lines, and generate the delta (a sequence of lines).
 * `fn restore(delta: &Vec<String>, which: usize) -> Vec<String>`
 
 Return one of the two sequences that generated a delta. `delta` is a result of compare method, `which` is number that tell which sequence you want to restore. `which` must be 1 or 2. If you pass another number it will panic.
+
+####Example
+```rust
+        let differ = Differ::new();
+	let diff = differ.compare(&first_text, &second_text);
+	for line in &diff {
+		println!("{:?}", line);
+	}
+```
 
 ## SequenceMatcher
 
@@ -76,3 +110,21 @@ Return vector of Opcodes structs describing how to turn `self.first_sequence` in
 * `fn get_grouped_opcodes(&mut self, n: usize) -> Vec<Vec<Opcode>>`
 
 Return a vector of groups with up to n lines of context.
+
+#### Example 
+
+```rust
+let mut matcher = SequenceMatcher::new("one two three four", "zero one tree four");
+	let m = matcher.find_longest_match(0, 18, 0, 18);
+	println!("{:?}", m);
+	let all_matches = matcher.get_matching_blocks();
+	println!("{:?}", all_matches);
+	let opcode = matcher.get_opcodes();
+	println!("{:?}", opcode);
+	let grouped_opcodes = matcher.get_grouped_opcodes(2);
+	println!("{:?}", grouped_opcodes);
+	let ratio = matcher.ratio();
+	println!("{:?}", ratio); 
+	matcher.set_seqs("aaaaa", "aaaab");
+	println!("{:?}", matcher.ratio());
+```
