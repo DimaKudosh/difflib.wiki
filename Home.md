@@ -33,10 +33,46 @@ Return a list of the `n` best matches to `word` from `possibilities` vector. `cu
 
 Differ constructor. Differ struct has 2 optional arguments: `line_junk: Option<fn(&str) -> bool>` and `char_junk: Option<fn(&str) -> bool>`. It's public fields, by default it's None, but you can set your function. `line_junk` used for junking string, when it return true it's mean that passed string is junk. `char_junk` used for junking 1 element string(char), when it return true it's mean that passed 1 element string is junk.
 
-* fn compare<T: ?Sized + Sequence>(&self, first_sequence: &T, second_sequence: &T) -> Vec<String> 
+* `fn compare<T: ?Sized + Sequence>(&self, first_sequence: &T, second_sequence: &T) -> Vec<String>` 
 
 Compare two sequences of lines, and generate the delta (a sequence of lines).
 
-* fn restore(delta: &Vec<String>, which: usize) -> Vec<String>
+* `fn restore(delta: &Vec<String>, which: usize) -> Vec<String>`
 
 Return one of the two sequences that generated a delta. `delta` is a result of compare method, `which` is number that tell which sequence you want to restore. `which` must be 1 or 2. If you pass another number it will panic.
+
+## SequenceMatcher
+
+* `fn new(first_sequence: &'a T, second_sequence: &'a T) -> SequenceMatcher<'a, T>`
+
+SequenceMatcher constructor. Accepts first and second sequencies.
+
+* `fn set_is_junk(&mut self, is_junk: Option<fn(&str) -> bool>)`
+
+You can set user-defined function if you want to ignore some elements. 
+
+* `fn set_seqs(&mut self, first_sequence: &'a T, second_sequence: &'a T)`
+* `fn set_first_seq(&mut self, sequence: &'a T)`
+* `fn set_second_seq(&mut self, sequence: &'a T)`
+
+You can set another sequencies using this methods. 
+
+* `fn find_longest_match(&self, first_start: usize, first_end: usize, second_start: usize, second_end: usize) -> Match`
+
+Return Match struct with info about longest common sequence from `self.first_sequence[first_start..first_end]` and `self.second_sequence[second_start..second_end]`. Match struct has this fields: first_start, second_start, size.
+
+* `fn get_matching_blocks(&mut self) -> Vec<Match>`
+
+Return all common sequencies.
+
+* `fn ratio(&mut self) -> f32`
+
+Return a measure of the sequences similarity.
+
+* `fn get_opcodes(&mut self) -> Vec<Opcode>`
+
+Return vector of Opcodes structs describing how to turn `self.first_sequence` into `self.second_sequence`. Opcode struct has this field: tag, first_start, first_end, second_start, second_end.
+
+* `fn get_grouped_opcodes(&mut self, n: usize) -> Vec<Vec<Opcode>>`
+
+Return a vector of groups with up to n lines of context.
