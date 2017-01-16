@@ -11,7 +11,7 @@ difflib = "0.1"
 ```
 
 ## Usage
-Sequence trait implements for str and Vec of str, so all parameterized functions(structs) accepts only this types.
+Sequence trait implements for str, Vec of str, String and Vec of String, so all parameterized functions(structs) accepts only this types.
 
 * `fn context_diff<T: Sequence>(first_sequence: &T, second_sequence: &T, from_file: &str, to_file: &str, 
 	from_file_date: &str, to_file_date: &str, n: usize) -> Vec<String> `
